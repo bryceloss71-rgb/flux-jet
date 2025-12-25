@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluxJet | Exclusive Roblox Private Aviation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        flux: {
+                            black: '#111111',
+                            dark: '#1a1a1a',
+                            gold: '#C5A059',
+                            goldlight: '#E5C585',
+                            white: '#FFFFFF',
+                            gray: '#F5F5F5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            font-family: 'Montserrat', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(to right, #C5A059, #E5C585, #C5A059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <a href="#" class="text-3xl font-serif font-bold tracking-widest text-flux-black">
+                        FLUX<span class="text-flux-gold">JET</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-10">
+                        <a href="#about" class="text-sm uppercase tracking-widest text-gray-600 hover:text-flux-gold transition-colors font-medium">About</a>
+                        <a href="#services" class="text-sm uppercase tracking-widest text-gray-600 hover:text-flux-gold transition-colors font-medium">Services</a>
+                        <a href="#fleet" class="text-sm uppercase tracking-widest text-gray-600 hover:text-flux-gold transition-colors font-medium">Fleet</a>
+                        <a href="#contact" class="text-sm uppercase tracking-widest text-gray-600 hover:text-flux-gold transition-colors font-medium">Contact</a>
+                        <a href="#booking" class="bg-flux-black text-white px-6 py-3 text-xs uppercase tracking-widest hover:bg-flux-gold transition-colors btn-hover">Book Flight</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 text-gray-400 hover:text-flux-black focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t border-gray-100" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-flux-gold border-b border-gray-50">About</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-flux-gold border-b border-gray-50">Services</a>
+                <a href="#fleet" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-flux-gold border-b border-gray-50">Fleet</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-gray-800 hover:text-flux-gold border-b border-gray-50">Contact</a>
+                <a href="#booking" class="block mt-4 text-center bg-flux-black text-white px-3 py-3 text-base font-medium hover:bg-flux-gold">Book Flight</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2500&q=80" alt="Private Jet" class="w-full h-full object-cover" loading="eager" onerror="this.src='https://placehold.co/1600x900?text=FluxJet'">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/60"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <p class="text-flux-gold uppercase tracking-[0.3em] mb-4 text-sm md:text-base font-semibold animate-fade-in-up">Welcome to FluxJet</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl text-white font-serif font-medium mb-8 leading-tight">
+                Beyond <br/><span class="italic text-flux-goldlight">Expectation</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto">
+                The premier private aviation experience on Roblox. Unparalleled luxury, speed, and service.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#booking" class="bg-flux-gold text-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-white hover:text-flux-black transition-all duration-300 btn-hover">
+                    Request Flight
+                </a>
+                <a href="#fleet" class="border border-white text-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-white hover:text-flux-black transition-all duration-300">
+                    Explore Fleet
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-flux-gold opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1583413230540-ddf90681a8f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Luxury Interior" class="w-full h-[500px] object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" loading="lazy" onerror="this.src='https://placehold.co/1000x500?text=FluxJet'">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-flux-gold opacity-50"></div>
+                </div>
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif text-flux-black mb-6">Our Origin</h2>
+                    <div class="w-20 h-0.5 bg-flux-gold mb-8"></div>
+                    <p class="text-xl text-gray-600 italic font-serif mb-6 leading-relaxed">
+                        "FluxJet was created in December 2025 to provide exclusive, high-end private jet experiences across Roblox."
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8 font-light">
+                        We define the standard for virtual aviation. Every flight is tailored to the unique needs of our passengers, ensuring a seamless journey from takeoff to landing. Whether you are traveling for business or leisure within the metaverse, FluxJet guarantees arrival in style.
+                    </p>
+                    <a href="#contact" class="inline-block border-b border-flux-black pb-1 text-flux-black uppercase tracking-widest text-sm hover:text-flux-gold hover:border-flux-gold transition-colors">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-flux-gray">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-flux-gold uppercase tracking-widest text-sm font-bold">What We Offer</span>
+                <h2 class="text-4xl font-serif text-flux-black mt-3 mb-6">Exceptional Services</h2>
+                <div class="w-16 h-0.5 bg-gray-300 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="bg-white p-10 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-flux-gray rounded-full flex items-center justify-center mb-6 text-flux-gold group-hover:bg-flux-gold group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-flux-black mb-4">Virtual U.S. Travel</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Fly to any major city in the U.S. within the Roblox platform. From the skyscrapers of NYC to the beaches of Miami, we connect you instantly.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-10 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-flux-gray rounded-full flex items-center justify-center mb-6 text-flux-gold group-hover:bg-flux-gold group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-flux-black mb-4">Luxury Experience</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Enjoy first-class roleplay service with professional staff, gourmet virtual catering, and exclusive airport lounge access.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-10 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-flux-gray rounded-full flex items-center justify-center mb-6 text-flux-gold group-hover:bg-flux-gold group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-flux-black mb-4">On-Demand Charter</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Your schedule is our priority. Book a flight at a moment's notice and be airborne in minutes. Available 24/7.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="py-24 bg-flux-black text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <span class="text-flux-gold uppercase tracking-widest text-sm font-bold">The Collection</span>
+                    <h2 class="text-4xl font-serif mt-3">Our Fleet</h2>
+                </div>
+                <a href="#booking" class="hidden md:block text-flux-gold hover:text-white transition-colors text-sm uppercase tracking-widest border-b border-flux-gold pb-1">View Availability</a>
+            </div>
+            <div id="fleet-carousel" class="relative group">
+                <div class="relative bg-gray-800 h-64 md:h-72 lg:h-80 rounded-lg md:rounded-xl overflow-hidden">
+                    <img id="fleet-image" src="" alt="FluxJet Aircraft" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700 opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 pointer-events-none"></div>
+                </div>
+                <div class="absolute bottom-0 left-0 p-8">
+                    <h3 id="fleet-title" class="text-2xl font-serif italic text-white mb-2"></h3>
+                    <p id="fleet-desc" class="text-gray-300 text-sm font-light mb-4"></p>
+                    <div id="fleet-stats" class="space-y-1 text-xs md:text-sm">
+                        <div class="text-gray-300"><span class="text-flux-gold uppercase tracking-widest">Role:</span> <span id="fleet-role" class="text-white/90"></span></div>
+                        <div class="text-gray-300"><span class="text-flux-gold uppercase tracking-widest">Seating:</span> <span id="fleet-seats" class="text-white/90"></span></div>
+                        <div class="text-gray-300"><span class="text-flux-gold uppercase tracking-widest">Mission:</span> <span id="fleet-mission" class="text-white/90"></span></div>
+                    </div>
+                    <span class="text-flux-gold text-xs uppercase tracking-widest font-bold">View Specs →</span>
+                </div>
+                <button id="fleet-prev" aria-label="Previous" class="absolute left-4 top-6 md:top-8 bg-[rgba(14,14,14,0.7)] text-white rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shadow-lg border border-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="fleet-next" aria-label="Next" class="absolute right-4 top-6 md:top-8 bg-[rgba(14,14,14,0.7)] text-white rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shadow-lg border border-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <div class="bg-flux-gray p-10 md:p-14 shadow-2xl border-t-4 border-flux-gold">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-serif text-flux-black mb-2">Reserve Your Flight</h2>
+                    <p class="text-gray-500 font-light">Enter your details to request a charter.</p>
+                </div>
+
+                <form class="space-y-6" id="booking-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Roblox Specific Fields -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Roblox Username</label>
+                            <input type="text" id="roblox-user" placeholder="e.g. RobloxPlayer123" required class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Discord Username</label>
+                            <input type="text" id="discord-user" placeholder="e.g. user#0000" required class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Passenger Name(s) / Count</label>
+                            <input type="text" id="passenger-info" placeholder="e.g. 3 Pax (John, Jane, Doe)" required class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Date</label>
+                            <input type="date" id="flight-date" required class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">From</label>
+                            <select id="departure-airport" class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                                <option>Los Angeles (LAX)</option>
+                                <option>New York (JFK)</option>
+                                <option>Miami (MIA)</option>
+                                <option>Las Vegas (LAS)</option>
+                                <option>Chicago (ORD)</option>
+                                <option>San Francisco (SFO)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">To</label>
+                            <select id="arrival-airport" class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                                <option>New York (JFK)</option>
+                                <option>Los Angeles (LAX)</option>
+                                <option>Miami (MIA)</option>
+                                <option>London (LHR)</option>
+                                <option>Paris (CDG)</option>
+                                <option>Dubai (DXB)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Aircraft Preference</label>
+                            <select id="aircraft-pref" class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                                <option>No Preference</option>
+                                <option>Gulfstream G650ER</option>
+                                <option>Gulfstream G450</option>
+                                <option>Embraer Praetor 600</option>
+                                <option>Embraer Phenom 300</option>
+                                <option>Gulfstream G700</option>
+                                <option>Embraer Praetor 500</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Additional Notes</label>
+                        <textarea id="additional-notes" rows="3" placeholder="Special requests, flight path preferences, etc." class="w-full bg-white border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors"></textarea>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="submit" class="w-full bg-flux-black text-white font-bold py-4 hover:bg-flux-gold transition-all duration-300 uppercase tracking-widest text-sm shadow-lg">
+                            Submit Request
+                        </button>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-4">*Roleplay booking only. Join our Discord for confirmation.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <span class="text-flux-gold uppercase tracking-widest text-sm font-bold">Your Experience</span>
+            <h2 class="text-4xl font-serif text-flux-black mt-3 mb-10">Client Feedback</h2>
+            
+            <div class="bg-white p-10 shadow-xl border-l-4 border-flux-gold text-left">
+                <form id="feedback-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Username (Roblox/Discord)</label>
+                        <input type="text" id="feedback-user" placeholder="Your Username" required class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Rating</label>
+                        <select id="feedback-rating" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors">
+                            <option value="⭐⭐⭐⭐⭐ Excellent">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="⭐⭐⭐⭐ Good">⭐⭐⭐⭐ Good</option>
+                            <option value="⭐⭐⭐ Average">⭐⭐⭐ Average</option>
+                            <option value="⭐⭐ Poor">⭐⭐ Poor</option>
+                            <option value="⭐ Very Poor">⭐ Very Poor</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-bold">Message</label>
+                        <textarea id="feedback-message" rows="4" placeholder="Tell us about your flight..." required class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-900 focus:outline-none focus:border-flux-gold focus:ring-1 focus:ring-flux-gold transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="bg-flux-black text-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-flux-gold transition-colors w-full md:w-auto">
+                        Send Feedback
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-flux-black text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-serif font-bold tracking-widest text-white">
+                        FLUX<span class="text-flux-gold">JET</span>
+                    </a>
+                    <p class="mt-6 text-gray-400 text-sm leading-relaxed">
+                        Redefining virtual aviation with elegance, precision, and passion.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-flux-gold text-xs uppercase tracking-widest font-bold mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="#fleet" class="hover:text-white transition-colors">The Fleet</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-flux-gold text-xs uppercase tracking-widest font-bold mb-6">Support</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="https://discord.gg/xzH89sHV" target="_blank" class="hover:text-white transition-colors">Discord Server</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Roblox Group</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-flux-gold text-xs uppercase tracking-widest font-bold mb-6">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-all">
+                            <!-- Twitter Icon -->
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                        </a>
+                        <a href="https://discord.gg/xzH89sHV" target="_blank" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-all">
+                            <!-- Discord Icon -->
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037 13.48 13.48 0 00-.64 1.325 18.358 18.358 0 00-5.733 0 13.48 13.48 0 00-.64-1.325.074.074 0 00-.079-.037A19.797 19.797 0 003.207 4.37a.077.077 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2025 FluxJet Aviation. All rights reserved. Not affiliated with Flexjet or Roblox Corporation.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+
+        const fleetJets = [
+            {
+                title: 'Gulfstream G650ER',
+                desc: 'Ultra-long range, seating up to 14 passengers.',
+                src: 'https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+                placeholder: 'https://placehold.co/1600x900?text=Gulfstream+G650ER',
+                role: 'Ultra-long-range',
+                seats: 'Up to 14',
+                mission: 'Intercontinental'
+            },
+            {
+                title: 'Gulfstream G450',
+                desc: 'Transcontinental capability with classic Gulfstream comfort.',
+                src: 'https://images.unsplash.com/photo-1559067515-bf7d799b6d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+                placeholder: 'https://placehold.co/1600x900?text=Gulfstream+G450',
+                role: 'Large Jet',
+                seats: 'Up to 14',
+                mission: 'Transcontinental'
+            },
+            {
+                title: 'Embraer Praetor 600',
+                desc: 'Super‑midsize performance with exceptional range and comfort.',
+                src: 'https://images.unsplash.com/photo-1617726435973-c15c0d540f2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+                placeholder: 'https://placehold.co/1600x900?text=Praetor+600',
+                role: 'Super-Midsize',
+                seats: 'Up to 12',
+                mission: 'Coast-to-coast'
+            },
+            {
+                title: 'Embraer Phenom 300',
+                desc: 'Light jet efficiency, ideal for fast regional missions.',
+                src: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+                placeholder: 'https://placehold.co/1600x900?text=Phenom+300',
+                role: 'Light Jet',
+                seats: 'Up to 8',
+                mission: 'Short-haul regional'
+            },
+            {
+                title: 'Gulfstream G700',
+                desc: 'Ultra‑long range flagship with next‑generation cabin comfort.',
+                src: 'https://source.unsplash.com/xGBGYBckZcE/1600x900',
+                placeholder: 'https://placehold.co/1600x900?text=Gulfstream+G700',
+                role: 'Ultra-long-range',
+                seats: 'Up to 19',
+                mission: 'Intercontinental'
+            },
+            {
+                title: 'Embraer Praetor 500',
+                desc: 'Midsize versatility with advanced avionics and comfort.',
+                src: 'https://images.pexels.com/photos/371589/pexels-photo-371589.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&dpr=1',
+                placeholder: 'https://placehold.co/1600x900?text=Praetor+500',
+                role: 'Midsize',
+                seats: 'Up to 9',
+                mission: 'Coast-to-coast'
+            }
+        ];
+
+        let fleetIndex = 0;
+        const fleetImage = document.getElementById('fleet-image');
+        const fleetTitle = document.getElementById('fleet-title');
+        const fleetDesc = document.getElementById('fleet-desc');
+        const fleetPrev = document.getElementById('fleet-prev');
+        const fleetNext = document.getElementById('fleet-next');
+        const fleetRole = document.getElementById('fleet-role');
+        const fleetSeats = document.getElementById('fleet-seats');
+        const fleetMission = document.getElementById('fleet-mission');
+
+        function renderFleet() {
+            const jet = fleetJets[fleetIndex];
+            fleetImage.onerror = null;
+            fleetImage.src = jet.src;
+            fleetImage.alt = jet.title;
+            fleetTitle.textContent = jet.title;
+            fleetDesc.textContent = jet.desc;
+            if (fleetRole) fleetRole.textContent = jet.role;
+            if (fleetSeats) fleetSeats.textContent = jet.seats;
+            if (fleetMission) fleetMission.textContent = jet.mission;
+            fleetImage.onerror = function () { fleetImage.src = jet.placeholder; };
+        }
+
+        if (fleetPrev && fleetNext && fleetImage && fleetTitle && fleetDesc) {
+            fleetPrev.addEventListener('click', function () {
+                fleetIndex = (fleetIndex - 1 + fleetJets.length) % fleetJets.length;
+                renderFleet();
+            });
+            fleetNext.addEventListener('click', function () {
+                fleetIndex = (fleetIndex + 1) % fleetJets.length;
+                renderFleet();
+            });
+            renderFleet();
+        }
+
+        // Booking Form Handler
+        const webhookUrl = 'https://discordapp.com/api/webhooks/1453149416226816012/DPk4_aciGhmzygxIiYvXkSP-GbCzjVkpdbfyJAup5PDsHHB0YWfk7nZw9JtGknymdfzk';
+
+        const bookingForm = document.getElementById('booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const robloxUser = document.getElementById('roblox-user').value;
+                const discordUser = document.getElementById('discord-user').value;
+                const passengerInfo = document.getElementById('passenger-info').value;
+                const flightDate = document.getElementById('flight-date').value;
+                const from = document.getElementById('departure-airport').value;
+                const to = document.getElementById('arrival-airport').value;
+                const aircraft = document.getElementById('aircraft-pref').value;
+                const notes = document.getElementById('additional-notes').value;
+
+                const requestData = {
+                    username: "FluxJet Booking Bot",
+                    avatar_url: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+                    embeds: [{
+                        title: "✈️ New Flight Request",
+                        color: 12951641, // Gold color #C5A059 in decimal
+                        fields: [
+                            { name: "Roblox Username", value: robloxUser, inline: true },
+                            { name: "Discord Username", value: discordUser, inline: true },
+                            { name: "Passenger Info", value: passengerInfo, inline: true },
+                            { name: "Date", value: flightDate, inline: true },
+                            { name: "Departure", value: from, inline: true },
+                            { name: "Arrival", value: to, inline: true },
+                            { name: "Aircraft Preference", value: aircraft, inline: true },
+                            { name: "Additional Notes", value: notes || "None" }
+                        ],
+                        footer: {
+                            text: "FluxJet Reservation System",
+                            icon_url: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        },
+                        timestamp: new Date().toISOString()
+                    }]
+                };
+
+                // Check if webhook URL is set
+                if (webhookUrl === 'YOUR_DISCORD_WEBHOOK_URL_HERE') {
+                    alert("Demo Mode: Webhook URL not configured.\n\nPayload that would be sent:\n" + JSON.stringify(requestData, null, 2));
+                    console.log("Payload:", requestData);
+                    return;
+                }
+
+                fetch(webhookUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(requestData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert("Booking request sent successfully! We will contact you on Discord shortly.");
+                        bookingForm.reset();
+                    } else {
+                        alert("Error sending booking request. Please try again or contact support.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("There was an error sending your request. Please check your connection.");
+                });
+            });
+        }
+
+        // Feedback Form Handler
+        const feedbackWebhookUrl = 'https://discordapp.com/api/webhooks/1453170657352487136/NiWba5MA735k2AJCzM05u_RZj-fApkuB3dk8EXpISoqcJaYzxfuFiL9cH7_enqQiZCx5';
+
+        const feedbackForm = document.getElementById('feedback-form');
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const user = document.getElementById('feedback-user').value;
+                const rating = document.getElementById('feedback-rating').value;
+                const message = document.getElementById('feedback-message').value;
+
+                const feedbackData = {
+                    username: "FeedbackBot",
+                    avatar_url: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+                    embeds: [{
+                        title: "💬 New Client Feedback",
+                        color: 12951641,
+                        fields: [
+                            { name: "User", value: user, inline: true },
+                            { name: "Rating", value: rating, inline: true },
+                            { name: "Message", value: message }
+                        ],
+                        footer: {
+                            text: "FluxJet Feedback System"
+                        },
+                        timestamp: new Date().toISOString()
+                    }]
+                };
+
+                fetch(feedbackWebhookUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(feedbackData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert("Thank you for your feedback!");
+                        feedbackForm.reset();
+                    } else {
+                        alert("Error sending feedback. Please try again.");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("Network error. Please try again.");
+                });
+            });
+        }
+    </script>
+</body>
+</html>
